@@ -24,6 +24,30 @@
           "value": "这一猜想要求确定带符号素因子幂和的正负抵消，能否在给定阈值起的每个实数截点上产生系数为一的严格线性界。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoff of three thousand seventy-eight is admitted. The term at any integral cutoff is included. At an intervening real cutoff the largest integer index is the floor. The first summand is one.",
+        "correspondence": {
+          "conclusion": "The absolute value of the entire sum must be strictly less than the same cutoff. There is an implicit coefficient of one and the cutoff is finite at each test of the inequality.",
+          "correspondence": "Lean binds a real cutoff with the inclusive guard, takes the finite sum on the closed natural interval from one through the natural floor, uses the multiplicity count as a natural exponent of minus two and compares the absolute value strictly to the cutoff.",
+          "definitions": "Sun defines the exponent on page two by counting all prime factors with multiplicity. The count at one is zero. The sum uses the real base minus two and takes every positive integer index up to the real cutoff.",
+          "hypotheses": "Sun’s final sentence applies at every real cutoff at least three thousand seventy-eight. The antecedent gives the inclusive lower endpoint and guarantees that the cutoff is at least one.",
+          "reviewer": "site-review-WEsHr9obpRcL1C7nGUPnh7ELAk62sZXMyN0lbtMErHU",
+          "scope": "The final sentence introduced by “Also” states a separate bound with its own summand and threshold. The preceding sentence asserts two decay bounds for sums weighted by reciprocals. Their exponent parameter belongs to those decay bounds. Johnston, Leong and Tudzi restate the last sentence as a standalone conjecture.",
+          "source_statement": "Page six of Zhi-Wei Sun’s thirteenth arXiv version of On a pair of zeta functions states the signed sum inequality in the last sentence of Conjecture One dot One. Johnston, Leong and Tudzi restate that sentence as their Conjecture One dot One on page one."
+        },
+        "dependencies": "The target imports Mathlib for the natural floor of a real, closed finite natural intervals, finite sums, the multiplicity count of prime factors, real powers with natural exponents, real order and real absolute value.",
+        "domains": "The cutoff, each summand, the entire sum and the bound are real numbers. The indices are natural numbers from one onward, and the exponent at each index is a natural number.",
+        "evidence": {
+          "audit_sha256": "3f36b73a93dee610934fe349c063cee8e7cf48c33fa516a8e8a6103f404e7867",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6dcd743126401d0354a890986a894d199078ef2b8fe1f73fa3999c16c314cb8"
+        },
+        "nonvacuity": "The real cutoff of three thousand seventy-eight satisfies the guard and gives a finite interval containing one. The claim imposes the strict comparison at that cutoff and every larger real cutoff.",
+        "preparer": "site-publication-b5df168f802d65bc7c79d974482ad14ffdceae25",
+        "reviewer": "site-review-WEsHr9obpRcL1C7nGUPnh7ELAk62sZXMyN0lbtMErHU",
+        "source_sha256": "1312ad5617a7b2eb7b57745d333952c09ef2bc623566452e8f33cb49b8a306c7",
+        "target_digest": "6b894db9a7b000453296a8f8ab2a644b93b47ac2eb354f1cebf64b2779d62911"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "b5df168f802d65bc7c79d974482ad14ffdceae25",
         "sha256": "1312ad5617a7b2eb7b57745d333952c09ef2bc623566452e8f33cb49b8a306c7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b894db9a7b000453296a8f8ab2a644b93b47ac2eb354f1cebf64b2779d62911"
     }
   }
