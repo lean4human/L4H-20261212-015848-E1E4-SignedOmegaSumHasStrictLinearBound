@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. For real $x\\ge 1$, define\n$$\nW_2(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}(-2)^{\\Omega(n)}.\n$$",
+      "id": "signed-sum",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-2 : ℝ) ^ ArithmeticFunction.cardFactors n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variable $x$ ranges over $\\mathbb{R}$ with $x\\ge 3078$. The sum ranges over all positive integers $n\\le x$.",
+      "id": "cutoff",
+      "lean_fragment": "∀ x : ℝ, (3078 : ℝ) ≤ x →\n    |Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-2 : ℝ) ^ ArithmeticFunction.cardFactors n)| < x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sun conjectured that every real $x\\ge 3078$ satisfies\n$$\n\\lvert W_2(x)\\rvert < x.\n$$",
+      "id": "strict-bound",
+      "lean_fragment": "|Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-2 : ℝ) ^ ArithmeticFunction.cardFactors n)| < x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b5df168f802d65bc7c79d974482ad14ffdceae25",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the last sentence of Sun’s Conjecture One dot One. It uses a closed finite interval of positive integer indices to express the sum at each real cutoff and retains the strict bound with coefficient one.",
+      "credit": "Zhi-Wei Sun posed the claim in On a pair of zeta functions. Mossinghoff and Trudgian verified a finite range, as reported by Johnston, Leong and Tudzi. Johnston, Leong and Tudzi restated the claim and proved a global linear bound with coefficient two thousand two hundred and sixty.",
+      "motivation": "Sun asks whether cancellation keeps the magnitude of the sum of powers of minus two strictly below every real cutoff from three thousand seventy-eight onward. The exponent for each positive integer is its number of prime factors counted with multiplicity.",
+      "statement": "For each positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. For real $x\\ge 1$, define\n$$\nW_2(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}(-2)^{\\Omega(n)}.\n$$\nSun conjectured that every real $x\\ge 3078$ satisfies\n$$\n\\lvert W_2(x)\\rvert < x.\n$$",
+      "title": "Sun’s conjecture on the signed Omega summatory function"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化《一对泽塔函数》猜想一点一的末句。它对每个实数截点，按截至该点的正整数闭区间取和，并保留系数为一的严格界。",
+      "credit": "孙智伟在《一对泽塔函数》中提出该命题。Mossinghoff 与 Trudgian 验证了一个有限区间。Johnston、Leong 和 Tudzi 重述了该命题，转述了有限区间的验证，并证明了系数为两千两百六十的全局线性界。",
+      "motivation": "孙智伟问，从三千零七十八起，每个实数截点处的带符号幂和，其绝对值是否均严格小于截点。每个正整数对应负二的一个幂，指数是按重数计算的素因子个数。",
+      "statement": "对每个正整数 $n$，令 $\\Omega(n)$ 为按重数计算的素因子个数，并取 $\\Omega(1)=0$。对实数 $x\\ge 1$，定义\n$$\nW_2(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}(-2)^{\\Omega(n)}.\n$$\n孙智伟猜想，对每个实数 $x\\ge 3078$，都有\n$$\n\\lvert W_2(x)\\rvert < x.\n$$",
+      "title": "孙智伟关于带符号素因子幂和的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-015848-E1E4-SignedOmegaSumHasStrictLinearBound",
+  "review_scope": {
+    "boundary_cases": "The cutoff of three thousand seventy-eight is admitted. The term at any integral cutoff is included. At an intervening real cutoff the largest integer index is the floor. The first summand is one.",
+    "correspondence": {
+      "conclusion": "The absolute value of the entire sum must be strictly less than the same cutoff. There is an implicit coefficient of one and the cutoff is finite at each test of the inequality.",
+      "correspondence": "Lean binds a real cutoff with the inclusive guard, takes the finite sum on the closed natural interval from one through the natural floor, uses the multiplicity count as a natural exponent of minus two and compares the absolute value strictly to the cutoff.",
+      "definitions": "Sun defines the exponent on page two by counting all prime factors with multiplicity. The count at one is zero. The sum uses the real base minus two and takes every positive integer index up to the real cutoff.",
+      "hypotheses": "Sun’s final sentence applies at every real cutoff at least three thousand seventy-eight. The antecedent gives the inclusive lower endpoint and guarantees that the cutoff is at least one.",
+      "reviewer": "site-review-WEsHr9obpRcL1C7nGUPnh7ELAk62sZXMyN0lbtMErHU",
+      "scope": "The final sentence introduced by “Also” states a separate bound with its own summand and threshold. The preceding sentence asserts two decay bounds for sums weighted by reciprocals. Their exponent parameter belongs to those decay bounds. Johnston, Leong and Tudzi restate the last sentence as a standalone conjecture.",
+      "source_statement": "Page six of Zhi-Wei Sun’s thirteenth arXiv version of On a pair of zeta functions states the signed sum inequality in the last sentence of Conjecture One dot One. Johnston, Leong and Tudzi restate that sentence as their Conjecture One dot One on page one."
+    },
+    "dependencies": "The target imports Mathlib for the natural floor of a real, closed finite natural intervals, finite sums, the multiplicity count of prime factors, real powers with natural exponents, real order and real absolute value.",
+    "domains": "The cutoff, each summand, the entire sum and the bound are real numbers. The indices are natural numbers from one onward, and the exponent at each index is a natural number.",
+    "nonvacuity": "The real cutoff of three thousand seventy-eight satisfies the guard and gives a finite interval containing one. The claim imposes the strict comparison at that cutoff and every larger real cutoff.",
+    "preparer": "site-publication-b5df168f802d65bc7c79d974482ad14ffdceae25",
+    "reviewer": "site-review-WEsHr9obpRcL1C7nGUPnh7ELAk62sZXMyN0lbtMErHU",
+    "source_sha256": "1312ad5617a7b2eb7b57745d333952c09ef2bc623566452e8f33cb49b8a306c7",
+    "target_digest": "6b894db9a7b000453296a8f8ab2a644b93b47ac2eb354f1cebf64b2779d62911"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Sun, On a pair of zeta functions, Conjecture One dot One, final sentence on page six of the author’s thirteenth arXiv version. The first page of Johnston, Leong and Tudzi’s third version restates the conjecture and defines the sum.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the conjecture. Michael J. Mossinghoff and Timothy S. Trudgian verified it over a finite interval. Daniel R. Johnston, Nicol Leong and Sebastian Tudzi proved a linear bound with constant two thousand two hundred and sixty.",
+    "revision": "b5df168f802d65bc7c79d974482ad14ffdceae25",
+    "sha256": "1312ad5617a7b2eb7b57745d333952c09ef2bc623566452e8f33cb49b8a306c7"
+  },
+  "source_digest": "1312ad5617a7b2eb7b57745d333952c09ef2bc623566452e8f33cb49b8a306c7",
+  "sources": {
+    "README.md": {
+      "sha256": "1312ad5617a7b2eb7b57745d333952c09ef2bc623566452e8f33cb49b8a306c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (3078 : ℝ) ≤ x →\n    |Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n      (fun n => (-2 : ℝ) ^ ArithmeticFunction.cardFactors n)| < x\n",
+    "state": "preparing",
+    "target_digest": "6b894db9a7b000453296a8f8ab2a644b93b47ac2eb354f1cebf64b2779d62911"
+  },
+  "target_id": "proposition"
+}

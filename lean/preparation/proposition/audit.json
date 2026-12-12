@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sum starts with the index one and includes its last integer index. If the cutoff is between consecutive integers, only indices through the lower integer contribute.",
+      "clause": "signed-sum",
+      "conclusion": "The real finite sum is the full expression inside the absolute value in Sun’s final sentence. The notation on page three of the Johnston, Leong and Tudzi preprint gives this expression the subscript two.",
+      "definitions": "Sun’s definition on page two counts every occurrence of a prime factor. ArithmeticFunction.cardFactors supplies that natural exponent, and minus two in the real numbers is the base.",
+      "dependencies": "The closed finite natural interval and natural floor implement the range. Mathlib supplies finite summation, the prime-factor count and exponentiation of the real base by a natural number.",
+      "hypotheses": "The display defines the sum for real cutoffs at least one. The target uses it only in the range beginning at three thousand seventy-eight, where the natural floor has the needed integer interpretation.",
+      "nonvacuity": "Every allowed interval contains one. Its zero prime-factor count gives the real summand one, so the summation is defined over a nonempty index set.",
+      "quantifiers": "For each cutoff admitted by the outer real quantifier, the finite sum runs once over each positive integer up to that cutoff.",
+      "scope_and_credit": "The final sentence of Sun’s conjecture uses this signed power sum. The third Johnston, Leong and Tudzi preprint gives the same definition on page one and identifies the weight two notation on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the starting cutoff the summation includes the index three thousand seventy-eight. Every later integral cutoff likewise includes its own term, and a nonintegral cutoff uses the last integer below it.",
+      "clause": "cutoff",
+      "conclusion": "Every real cutoff in that range is tested with the sum terminating at its floor and the strict bound evaluated against the real cutoff itself.",
+      "definitions": "For an allowed real cutoff, the closed natural interval from one through its floor consists of exactly the positive integers less than or equal to the cutoff.",
+      "dependencies": "Real order implements the guard. The floor and the inclusion of both endpoints in the closed finite interval give the intended discrete indices for every admitted real.",
+      "hypotheses": "The Lean antecedent puts the real threshold three thousand seventy-eight below or equal to the real cutoff. Sun’s last sentence gives the same inclusive endpoint and the range extends without an upper endpoint.",
+      "nonvacuity": "The threshold itself and all larger real numbers satisfy the antecedent. Each such cutoff has a largest contributing integer and the index one contributes.",
+      "quantifiers": "The universal binder is over real numbers. For each real meeting the lower bound, the implication requires the conclusion at that cutoff.",
+      "scope_and_credit": "The inclusive fixed threshold is written in Sun’s author manuscript on page six. The separate general weight conjecture of Johnston, Leong and Tudzi permits a threshold depending on the weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absolute sum equal to its cutoff would violate the bound. The strict comparison is imposed at the inclusive starting cutoff as well as at all larger cutoffs.",
+      "clause": "strict-bound",
+      "conclusion": "The Lean conclusion has strict less-than order with the magnitude on the left and the cutoff on the right, reproducing the affirmative claim of Sun’s final sentence.",
+      "definitions": "The absolute value encloses the whole weighted sum. On the right-hand side the real number is exactly the cutoff used to determine the summation indices.",
+      "dependencies": "The sum and the cutoff share a real codomain. The real absolute value and strict real order express the asserted comparison.",
+      "hypotheses": "The guard restricts the comparison to the real interval from three thousand seventy-eight onward. The summand throughout this interval is a power of minus two.",
+      "nonvacuity": "At the starting cutoff the antecedent is satisfied and the finite sum is a real value. The strict inequality therefore imposes a mathematical condition there.",
+      "quantifiers": "The strict comparison is required at every admitted real cutoff, including the initial cutoff, subsequent integers and the real values between them.",
+      "scope_and_credit": "Sun posed the bound with coefficient one. Mossinghoff and Trudgian covered a finite interval and Johnston, Leong and Tudzi proved the bound with coefficient two thousand two hundred and sixty.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6dcd743126401d0354a890986a894d199078ef2b8fe1f73fa3999c16c314cb8",
+  "repository": "lean4human/L4H-20261212-015848-E1E4-SignedOmegaSumHasStrictLinearBound",
+  "reviewer_operation": "site-review-WEsHr9obpRcL1C7nGUPnh7ELAk62sZXMyN0lbtMErHU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In the author’s thirteenth arXiv version, page six places the signed sum inequality in the last sentence of Conjecture One dot One. The word “Also” introduces a standalone assertion with its own universal cutoff range. The preceding sentence concerns two reciprocal-weighted sums with an asymptotic decay requirement for every positive epsilon. Page two supplies the multiplicity convention and the positive integer domain of the arithmetic functions. The audited clauses account for the base and exponent, the inclusive summation limits and real cutoff threshold, and the absolute value, orientation and strictness of the comparison. The third Johnston, Leong and Tudzi preprint independently gives the same standalone statement on page one and its weight two notation on page three.",
+  "source_digest": "1312ad5617a7b2eb7b57745d333952c09ef2bc623566452e8f33cb49b8a306c7",
+  "target_id": "proposition"
+}
