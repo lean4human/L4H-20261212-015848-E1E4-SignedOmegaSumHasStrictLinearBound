@@ -28,11 +28,11 @@
         "authors": [
           "Zhi-Wei Sun"
         ],
-        "locator": "Sun, On a pair of zeta functions, Conjecture One dot One, restated in Conjecture One dot One on page one of Johnston, Leong and Tudzi’s third preprint version. The definition is given in Equation One dot One on the same page.",
+        "locator": "Sun, On a pair of zeta functions, Conjecture One dot One, final sentence on page six of the author’s thirteenth arXiv version. The first page of Johnston, Leong and Tudzi’s third version restates the conjecture and defines the sum.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun posed the conjecture. Michael J. Mossinghoff and Timothy S. Trudgian verified it over a finite interval. Daniel R. Johnston, Nicol Leong and Sebastian Tudzi proved a linear bound with constant two thousand two hundred and sixty.",
-        "revision": "c23d0a41024525415ff5ea2915b7e96fc1bdda51",
-        "sha256": "bcb3ddec1e3e8344b646bc3fc954d2fee1899490c8322ee70b42b73824836787"
+        "revision": "b5df168f802d65bc7c79d974482ad14ffdceae25",
+        "sha256": "1312ad5617a7b2eb7b57745d333952c09ef2bc623566452e8f33cb49b8a306c7"
       },
       "state": "preparing",
       "target_digest": "6b894db9a7b000453296a8f8ab2a644b93b47ac2eb354f1cebf64b2779d62911"
